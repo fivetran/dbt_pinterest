@@ -1,4 +1,4 @@
-# dbt_pinterest v1.5.0
+# dbt_pinterest v1.5.0-a1
 
 [PR #67](https://github.com/fivetran/dbt_pinterest/pull/67) includes the following updates:
 
