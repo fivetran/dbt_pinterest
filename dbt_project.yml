@@ -1,5 +1,5 @@
 name: 'pinterest'
-version: '1.4.0'
+version: '1.5.0'
 config-version: 2
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 models:
@@ -10,7 +10,7 @@ models:
       +schema: pinterest_source
       +materialized: table
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
 vars:
   pinterest:
     ad_group_history: "{{ source('pinterest_ads', 'ad_group_history') }}"
